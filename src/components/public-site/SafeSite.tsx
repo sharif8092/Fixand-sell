@@ -2,11 +2,17 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Phone,
+  PhoneCall,
   MessageCircle,
   Check,
   ChevronRight,
   MapPin,
   Clock,
+  Receipt,
+  ClipboardCheck,
+  ShieldCheck,
+  CalendarCheck,
+  Wrench,
   Headphones,
 } from 'lucide-react';
 import {
@@ -22,160 +28,127 @@ import {
 } from './site-data';
 import { EnquiryForm } from './EnquiryForm';
 import { ApplianceArt, type ArtVariant } from './ApplianceArt';
-
-function BrandMark() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="fs-mark-svg"
-    >
-      <rect width="40" height="40" rx="11" fill="#2563EB" />
-      <path d="M10.5 11H24V15H14.8V18.3H21.8V22.2H14.8V29H10.5V11Z" fill="#FFFFFF" />
-      <circle cx="27.5" cy="25.8" r="3.6" fill="#F97316" />
-    </svg>
-  );
-}
+import { BrandMark, HeaderNav } from './HeaderNav';
+import {
+  FloatingActions,
+  HeroReel,
+  ScrollProgress,
+  ScrollReveal,
+  StepTimeline,
+} from './Motion';
 
 export function Header() {
-  return (
-    <header className="fs-header">
-      <div className="fs-topbar">
-        <div className="fs-wrap fs-topbar-inner">
-          <span>
-            <MapPin size={13} /> {business.area}
-            {business.hours ? (
-              <>
-                <span className="fs-sep">·</span>
-                <Clock size={13} /> {business.hours}
-              </>
-            ) : null}
-          </span>
-          <span className="fs-mono fs-topbar-gst">GSTIN {business.gst}</span>
-        </div>
-      </div>
-
-      <div className="fs-wrap fs-nav">
-        <Link href="/" className="fs-logo" aria-label="FixandSell home">
-          <BrandMark />
-          <span className="fs-wordmark">
-            <strong>
-              Fix<em>and</em>Sell
-            </strong>
-            <small>{business.area}</small>
-          </span>
-        </Link>
-
-        <nav aria-label="Main navigation">
-          <Link href="/services">Repairs</Link>
-          <Link href="/rentals">Rentals</Link>
-          <Link href="/refurbished">Buy &amp; sell</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
-
-        {contactReady && (
-          <a className="fs-btn fs-navcall" href={phoneHref}>
-            <Phone size={15} /> {displayPhone}
-          </a>
-        )}
-      </div>
-    </header>
-  );
+  return <HeaderNav />;
 }
 
 export function Footer() {
   return (
     <>
       <footer className="fs-footer">
-        <div className="fs-wrap fs-footgrid">
-          <div className="fs-foot-brand">
-            <Link href="/" className="fs-logo" aria-label="FixandSell home">
-              <BrandMark />
-              <span className="fs-wordmark">
-                <strong>
-                  Fix<em>and</em>Sell
-                </strong>
-                <small>{business.area}</small>
-              </span>
-            </Link>
-            <p className="fs-foot-desc">
-              Home appliance repair, servicing, rentals and used appliance enquiries across{' '}
-              {business.area}.
-            </p>
-            <p className="fs-foot-addr">{business.address}</p>
-            <p className="fs-mono fs-foot-gst">GSTIN: {business.gst}</p>
-          </div>
-
-          <div>
-            <h4>Repairs</h4>
-            {appliances.map((a) => (
-              <Link key={a.slug} href={`/${a.slug}`}>
-                {a.title}
+        <div className="fs-wrap">
+          <div className="fs-footgrid">
+            <div className="fs-foot-brand">
+              <Link href="/" className="fs-logo" aria-label="FixandSell home">
+                <BrandMark />
+                <span className="fs-wordmark">
+                  <strong>
+                    Fix<em>and</em>Sell
+                  </strong>
+                  <small>{business.area}</small>
+                </span>
               </Link>
-            ))}
-          </div>
+              <p className="fs-foot-desc">
+                Independent home appliance repair, servicing, rentals and used appliance enquiries
+                across {business.area}.
+              </p>
+              <p className="fs-foot-support">
+                Support hours: <strong>{business.hours}</strong>
+              </p>
+              {whatsappReady && (
+                <a
+                  href={whatsappHref('Hello FixandSell, please call me back regarding an enquiry.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fs-callback-btn"
+                >
+                  <PhoneCall size={15} />
+                  <span>Request a callback</span>
+                </a>
+              )}
+            </div>
 
-          <div>
-            <h4>Info &amp; policies</h4>
-            <Link href="/contact">Contact &amp; feedback</Link>
-            <Link href="/policies/privacy-policy">Privacy policy</Link>
-            <Link href="/policies/terms-and-conditions">Terms &amp; charges</Link>
-            <Link href="/policies/warranty-policy">Warranty terms</Link>
-            <Link href="/policies/cancellation-policy">Cancellations</Link>
-          </div>
+            <div>
+              <h4>Repairs</h4>
+              {appliances.map((a) => (
+                <Link key={a.slug} href={`/${a.slug}`}>
+                  {a.title}
+                </Link>
+              ))}
+            </div>
 
-          <div>
-            <h4>Reach us</h4>
-            {contactReady && (
-              <>
-                <a className="fs-mono" href={phoneHref}>
+            <div>
+              <h4>Info &amp; policies</h4>
+              <Link href="/contact">Contact &amp; feedback</Link>
+              <Link href="/policies/privacy-policy">Privacy policy</Link>
+              <Link href="/policies/terms-and-conditions">Terms &amp; charges</Link>
+              <Link href="/policies/warranty-policy">Warranty terms</Link>
+              <Link href="/policies/cancellation-policy">Cancellations</Link>
+            </div>
+
+            <div>
+              <h4>Registered office</h4>
+              <address className="fs-foot-addr">{business.address}</address>
+              <p className="fs-mono fs-foot-gst">GSTIN: {business.gst}</p>
+              {contactReady && (
+                <a className="fs-mono fs-foot-phone" href={phoneHref}>
                   {displayPhone}
                 </a>
-                {whatsappReady && (
-                  <a href={whatsappHref('Hello FixandSell, I have an enquiry.')}>
-                    Message on WhatsApp
-                  </a>
-                )}
-              </>
-            )}
-            {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
-            <p>
-              {business.area}
-              {business.hours ? ` · ${business.hours}` : ''}
-            </p>
-            {business.profileUrl && (
-              <a href={business.profileUrl} target="_blank" rel="noopener noreferrer">
-                Google Business Profile
-              </a>
-            )}
-            {business.reviewUrl && (
-              <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer">
-                Write a Google review
-              </a>
-            )}
+              )}
+              {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
+              {business.profileUrl && (
+                <a href={business.profileUrl} target="_blank" rel="noopener noreferrer">
+                  Google Business Profile
+                </a>
+              )}
+              {business.reviewUrl && (
+                <a href={business.reviewUrl} target="_blank" rel="noopener noreferrer">
+                  Write a Google review
+                </a>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="fs-wrap fs-footbottom">
-          <span>© {new Date().getFullYear()} FixandSell.</span>
-          <span className="fs-foot-note">{disclaimer}</span>
+          <div className="fs-footbottom">
+            <span>© {new Date().getFullYear()} FixandSell.</span>
+            <span className="fs-foot-note">{disclaimer}</span>
+          </div>
         </div>
       </footer>
 
+      <FloatingActions />
+
       {contactReady && (
-        <div className="fs-mobilebar">
-          <a href={phoneHref}>
-            <Phone size={18} /> Call now
+        <div className="fs-mobilebar" aria-label="Quick mobile actions">
+          <Link href="/#book" className="fs-mobile-main">
+            <CalendarCheck size={16} />
+            <span>Book a Repair</span>
+          </Link>
+          <a
+            href={
+              whatsappReady
+                ? whatsappHref('Hello FixandSell, I need appliance repair.')
+                : phoneHref
+            }
+            target={whatsappReady ? '_blank' : undefined}
+            rel={whatsappReady ? 'noopener noreferrer' : undefined}
+            className="fs-mobile-icon"
+            aria-label={whatsappReady ? 'WhatsApp FixandSell' : 'Call FixandSell'}
+          >
+            {whatsappReady ? <MessageCircle size={18} /> : <Phone size={18} />}
           </a>
-          {whatsappReady && (
-            <a href={whatsappHref('Hello FixandSell, I need appliance repair.')}>
-              <MessageCircle size={18} /> WhatsApp
-            </a>
-          )}
+          <a href={phoneHref} className="fs-mobile-icon" aria-label="Call FixandSell">
+            <Phone size={18} />
+          </a>
         </div>
       )}
     </>
@@ -192,32 +165,38 @@ export function ServiceCards({
   const list = excludeSlug ? appliances.filter((a) => a.slug !== excludeSlug) : appliances;
   return (
     <div className={excludeSlug ? 'fs-services fs-services-four' : 'fs-services'}>
-      {list.map((a) => (
-        <Link className="fs-service" key={a.slug} href={`/${a.slug}`}>
-          <ApplianceArt variant={a.slug as ArtVariant} size="card" />
-          <div className="fs-service-copy">
-            <h3>{a.title}</h3>
-            <p>{a.short}</p>
-            <span className="fs-card-link">
-              View service <ArrowRight size={14} />
-            </span>
-          </div>
-        </Link>
+      {list.map((a, idx) => (
+        <ScrollReveal key={a.slug} delay={idx * 45} className="fs-card-slot">
+          <Link className="fs-service" href={`/${a.slug}`}>
+            <ApplianceArt variant={a.slug as ArtVariant} size="card" />
+            <div className="fs-service-copy">
+              <h3>{a.title}</h3>
+              <p>{a.short}</p>
+              <span className="fs-card-link">
+                View service <ArrowRight size={14} />
+              </span>
+            </div>
+          </Link>
+        </ScrollReveal>
       ))}
       {showHelpTile && (
-        <Link className="fs-service fs-service-help" href="/contact">
-          <div className="fs-help-icon">
-            <Headphones size={26} />
-          </div>
-          <span className="fs-pill-warm">Need advice?</span>
-          <h3>Ask before you book</h3>
-          <p>
-            Tell us the sound, leak or issue you’re seeing and we’ll let you know what it needs.
-          </p>
-          <span className="fs-card-link">
-            Talk to our team <ArrowRight size={14} />
-          </span>
-        </Link>
+        <ScrollReveal delay={list.length * 45} className="fs-card-slot">
+          <Link className="fs-service fs-service-help" href="/contact">
+            <div className="fs-help-top">
+              <div className="fs-help-icon">
+                <Headphones size={26} />
+              </div>
+              <span className="fs-pill-warm">Need advice?</span>
+              <h3>Ask before you book</h3>
+              <p>
+                Tell us the sound, leak or issue you’re seeing and we’ll guide you on the next step.
+              </p>
+            </div>
+            <span className="fs-card-link">
+              Talk to our team <ArrowRight size={14} />
+            </span>
+          </Link>
+        </ScrollReveal>
       )}
     </div>
   );
@@ -225,17 +204,20 @@ export function ServiceCards({
 
 function KeyFacts() {
   return (
-    <ul className="fs-facts">
-      <li>
-        <Check size={14} /> Estimate shared first
-      </li>
-      <li>
-        <Check size={14} /> GST invoice
-      </li>
-      <li>
-        <Check size={14} /> Independent team
-      </li>
-    </ul>
+    <div className="fs-hero-facts">
+      <div>
+        <ClipboardCheck size={16} aria-hidden="true" />
+        <span>Quote First</span>
+      </div>
+      <div>
+        <Receipt size={16} aria-hidden="true" />
+        <span>GST Invoice</span>
+      </div>
+      <div>
+        <Clock size={16} aria-hidden="true" />
+        <span>{business.hours}</span>
+      </div>
+    </div>
   );
 }
 
@@ -253,32 +235,99 @@ export function ContactActions({
     <div className="fs-actions">
       {bookAnchor ? (
         <a href="#book" className="fs-btn fs-btn-accent">
-          Book a Repair
+          <CalendarCheck size={18} />
+          <span>Book a Repair</span>
+          <ArrowRight size={16} />
         </a>
       ) : (
         <a href={phoneHref} className="fs-btn fs-btn-accent">
           <Phone size={18} /> Call {displayPhone}
         </a>
       )}
-      {whatsappReady && (
+      {whatsappReady ? (
         <a
-          className="fs-btn"
+          className="fs-btn fs-outline"
           href={whatsappHref(`Hello FixandSell, I need help with ${title}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <MessageCircle size={18} /> WhatsApp Us
+        </a>
+      ) : (
+        <a href="#services" className="fs-btn fs-outline">
+          View Services <ArrowRight size={16} />
         </a>
       )}
     </div>
   );
 }
 
+const HIGHLIGHTS = [
+  {
+    icon: ClipboardCheck,
+    num: '01',
+    badge: 'Upfront',
+    title: 'Quote Before Work',
+    desc: 'We diagnose the fault first and share the estimate. Repairs start only when you approve.',
+  },
+  {
+    icon: Receipt,
+    num: '02',
+    badge: 'GST Ready',
+    title: 'Proper Service Invoice',
+    desc: 'Every completed job comes with a documented bill covering labour, parts and any warranty.',
+  },
+  {
+    icon: Wrench,
+    num: '03',
+    badge: 'Multi-Brand',
+    title: 'Independent Local Team',
+    desc: 'We service split & window ACs, fridges, washers, microwaves and RO units across brands.',
+  },
+  {
+    icon: Clock,
+    num: '04',
+    badge: '7 Days',
+    title: 'Daily NCR Support',
+    desc: 'Reach our team directly from 8 AM to 8 PM on call or WhatsApp for scheduling and updates.',
+  },
+] as const;
+
+const FAQS = [
+  [
+    'Is sending the enquiry form a confirmed booking?',
+    'No. The form opens a pre-filled WhatsApp chat with your details. Your visit is confirmed only after our team replies with an available time slot and inspection fee.',
+  ],
+  [
+    'How much is the visit or inspection charge?',
+    'Visit charges depend on the appliance and area. Ask when you message or call us, and we will share the inspection fee before dispatching a technician.',
+  ],
+  [
+    'Do I get a quote before repair work starts?',
+    'Yes. After checking the appliance, we share the estimated repair and spare-part cost. No paid repair proceeds without your approval.',
+  ],
+  [
+    'Which appliances and brands do you service?',
+    'We handle AC, refrigerator, washing machine, microwave oven and RO water purifier service enquiries as an independent provider. We are not authorized by or affiliated with any manufacturer.',
+  ],
+  [
+    'How do rentals and used appliance enquiries work?',
+    'Stock changes regularly. Call or WhatsApp us to check available models, condition, deposit or price, delivery details and written warranty terms before paying.',
+  ],
+] as const;
+
 export function Home() {
   return (
     <>
+      <ScrollProgress />
+
+      {/* 1. Soft-Blue Hero + Interactive 3D Appliance Reel */}
       <section className="fs-hero">
+        <div className="fs-orb fs-orb-a" aria-hidden="true" />
+        <div className="fs-orb fs-orb-b" aria-hidden="true" />
         <div className="fs-wrap fs-herogrid">
-          <div className="fs-hero-copy">
-            <span className="fs-eyebrow">Expert Appliance Care</span>
+          <ScrollReveal className="fs-hero-copy">
+            <span className="fs-eyebrow">Expert Appliance Care · {business.area}</span>
             <h1>
               Doorstep Repairs.
               <br />
@@ -286,103 +335,192 @@ export function Home() {
             </h1>
             <p>
               AC, fridge, washing machine, microwave and RO servicing across {business.area}.
-              Clear inspection fees and a written quote before any work begins.
+              Written quote before work starts and a proper GST invoice on every job.
             </p>
             <ContactActions bookAnchor />
             <KeyFacts />
-          </div>
+          </ScrollReveal>
 
-          <div className="fs-hero-visual">
-            <ApplianceArt variant="washing-machine-repair" size="hero" />
-          </div>
+          <ScrollReveal delay={90} className="fs-hero-reel-col">
+            <HeroReel />
+          </ScrollReveal>
         </div>
       </section>
 
-      <section className="fs-section fs-wrap" id="services">
-        <div className="fs-heading">
-          <div>
-            <span className="fs-eyebrow">Repair Services</span>
-            <h2>Pick what needs fixing</h2>
-            <p>Choose an appliance to see common faults and request a home visit.</p>
-          </div>
-          <Link href="/services" className="fs-textlink">
-            View all <ArrowRight size={16} />
-          </Link>
+      {/* 2. What We Repair — 3D Product Card Grid */}
+      <section className="fs-section fs-bg-white fs-border-b" id="services">
+        <div className="fs-wrap">
+          <ScrollReveal className="fs-heading">
+            <div>
+              <h2>What We Repair</h2>
+              <p>Select your appliance to view common faults and request a doorstep visit.</p>
+            </div>
+            <Link href="/services" className="fs-textlink">
+              View All Services <ArrowRight size={16} />
+            </Link>
+          </ScrollReveal>
+          <ServiceCards showHelpTile />
         </div>
-        <ServiceCards showHelpTile />
       </section>
 
-      <section className="fs-section fs-surface" id="book">
-        <div className="fs-wrap fs-bookgrid">
+      {/* 3. Scroll-Driven 3 Easy Steps Timeline */}
+      <section className="fs-section fs-bg-soft fs-border-b">
+        <div className="fs-wrap">
+          <ScrollReveal className="fs-heading-center">
+            <h2>3 Easy Steps</h2>
+            <p>Share your issue, confirm your slot, and approve the estimate before any repair.</p>
+          </ScrollReveal>
+          <StepTimeline />
+        </div>
+      </section>
+
+      {/* 4. Why FixandSell + Quick Service Enquiry Split */}
+      <section className="fs-section fs-bg-white fs-border-b" id="book">
+        <div className="fs-wrap fs-split">
           <div>
-            <span className="fs-eyebrow">How It Works</span>
-            <h2>Book a doorstep visit</h2>
-            <p>
-              Share your appliance type and PIN code. We reply on WhatsApp with coverage, slot
-              options, and the inspection charge.
+            <ScrollReveal>
+              <span className="fs-eyebrow">
+                <ShieldCheck size={14} /> Why FixandSell
+              </span>
+              <h2>Clear service from call to invoice</h2>
+              <p className="fs-split-sub">
+                Direct local coordination with transparent estimates, GST billing, and zero online
+                prepayment surprises.
+              </p>
+            </ScrollReveal>
+
+            <div className="fs-highlights-grid">
+              {HIGHLIGHTS.map((h, idx) => {
+                const Icon = h.icon;
+                return (
+                  <ScrollReveal key={h.num} delay={idx * 60}>
+                    <article className="fs-highlight">
+                      <div className="fs-highlight-top">
+                        <span className={`fs-hl-icon ${idx % 2 === 1 ? 'is-warm' : ''}`}>
+                          <Icon size={20} />
+                        </span>
+                        <span className="fs-hl-badge fs-mono">{h.badge}</span>
+                      </div>
+                      <h3>{h.title}</h3>
+                      <p>{h.desc}</p>
+                    </article>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </div>
+
+          <ScrollReveal delay={80} className="fs-panel-col">
+            <div className="fs-panel">
+              <EnquiryForm />
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 5. Rentals & Used Appliances + Service Area Strip */}
+      <section className="fs-section fs-bg-soft fs-border-b">
+        <div className="fs-wrap">
+          <ScrollReveal className="fs-heading">
+            <div>
+              <h2>Rentals &amp; Used Appliances</h2>
+              <p>Availability changes week to week. Message or call us to check current stock.</p>
+            </div>
+          </ScrollReveal>
+
+          <div className="fs-two">
+            <ScrollReveal delay={40}>
+              <Link href="/rentals" className="fs-feature">
+                <ApplianceArt variant="rentals" size="tile" />
+                <div className="fs-feature-body">
+                  <span className="fs-eyebrow fs-eyebrow-sm">Seasonal &amp; Monthly</span>
+                  <h3>Appliance rentals</h3>
+                  <p>Check available units, monthly rent, security deposit and servicing terms.</p>
+                  <span className="fs-card-link">
+                    Check availability <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
+
+            <ScrollReveal delay={90}>
+              <Link href="/refurbished" className="fs-feature">
+                <ApplianceArt variant="refurbished" size="tile" />
+                <div className="fs-feature-body">
+                  <span className="fs-pill-warm">Buy or Sell</span>
+                  <h3>Used appliances</h3>
+                  <p>Ask about available pre-owned units or share details for a valuation quote.</p>
+                  <span className="fs-card-link">
+                    Enquire now <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
+          </div>
+
+          <ScrollReveal delay={120}>
+            <div className="fs-area-bar">
+              <span className="fs-area-lead">
+                <span className="fs-live-dot" aria-hidden="true" />
+                <span>{business.area}</span>
+              </span>
+              <span className="fs-area-pill">
+                <MapPin size={13} aria-hidden="true" />
+                <span>Hari Nagar Part-2, New Delhi 110044</span>
+              </span>
+              <span className="fs-area-pill">
+                <Clock size={13} aria-hidden="true" />
+                <span>{business.hours}</span>
+              </span>
+              {contactReady && (
+                <a href={phoneHref} className="fs-area-call fs-mono">
+                  <Phone size={13} />
+                  <span>{displayPhone}</span>
+                </a>
+              )}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 6. FAQ Accordion — Before Your Visit */}
+      <section className="fs-section fs-bg-white" aria-labelledby="faq-heading">
+        <div className="fs-wrap fs-faq-grid">
+          <ScrollReveal>
+            <h2 id="faq-heading">Before your visit</h2>
+            <p className="fs-faq-sub">
+              Not sure what’s wrong? Send a quick photo or short description on WhatsApp and ask our
+              team.
             </p>
-            <ol className="fs-process">
-              <li>
-                <span className="fs-step-num fs-mono">01</span>
-                <div>
-                  <strong>Share the issue</strong>
-                  <p>Pick your appliance, enter your 6-digit PIN code, and add a quick note.</p>
-                </div>
-              </li>
-              <li>
-                <span className="fs-step-num fs-step-warm fs-mono">02</span>
-                <div>
-                  <strong>Confirm slot &amp; fee</strong>
-                  <p>We reply with timing options and the inspection charge upfront.</p>
-                </div>
-              </li>
-              <li>
-                <span className="fs-step-num fs-mono">03</span>
-                <div>
-                  <strong>Approve the estimate</strong>
-                  <p>After diagnosis, we share the quote before starting any repair work.</p>
-                </div>
-              </li>
-            </ol>
-            <p className="fs-disclaimer">{disclaimer}</p>
-          </div>
+            {whatsappReady && (
+              <a
+                href={whatsappHref('Hello FixandSell, I have a question about my appliance.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fs-faq-btn"
+              >
+                <MessageCircle size={16} />
+                <span>Ask on WhatsApp</span>
+                <ArrowRight size={15} />
+              </a>
+            )}
+          </ScrollReveal>
 
-          <div className="fs-panel">
-            <EnquiryForm />
-          </div>
-        </div>
-      </section>
-
-      <section className="fs-wrap fs-section">
-        <div className="fs-heading">
-          <div>
-            <span className="fs-eyebrow">More Options</span>
-            <h2>Rentals &amp; used appliances</h2>
-            <p>Availability changes every week. Message or call us to check current units.</p>
-          </div>
-        </div>
-        <div className="fs-two">
-          <Link href="/rentals" className="fs-feature">
-            <ApplianceArt variant="rentals" size="tile" />
-            <div className="fs-feature-body">
-              <h3>Appliance rentals</h3>
-              <p>Check available units, monthly rent, security deposit and servicing terms.</p>
-              <span className="fs-card-link">
-                Check availability <ArrowRight size={14} />
-              </span>
+          <ScrollReveal delay={60}>
+            <div className="fs-faq-list">
+              {FAQS.map(([q, a]) => (
+                <details key={q} className="fs-faq-item">
+                  <summary>
+                    <span>{q}</span>
+                    <span className="fs-faq-plus" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
-          </Link>
-
-          <Link href="/refurbished" className="fs-feature">
-            <ApplianceArt variant="refurbished" size="tile" />
-            <div className="fs-feature-body">
-              <h3>Buy or sell used appliances</h3>
-              <p>Ask about available pre-owned units or get a quote for your old appliance.</p>
-              <span className="fs-card-link">
-                Enquire now <ArrowRight size={14} />
-              </span>
-            </div>
-          </Link>
+          </ScrollReveal>
         </div>
       </section>
     </>
@@ -422,7 +560,7 @@ export function RepairPage({ appliance: a }: { appliance: Appliance }) {
         </div>
       </section>
 
-      <section className="fs-surface fs-section" id="book">
+      <section className="fs-bg-soft fs-section fs-border-b" id="book">
         <div className="fs-wrap fs-bookgrid">
           <div>
             <span className="fs-eyebrow">Common Faults</span>
@@ -453,14 +591,16 @@ export function RepairPage({ appliance: a }: { appliance: Appliance }) {
         </div>
       </section>
 
-      <section className="fs-section fs-wrap">
-        <div className="fs-heading">
-          <div>
-            <span className="fs-eyebrow">Explore More</span>
-            <h2>Other repairs</h2>
+      <section className="fs-section fs-bg-white">
+        <div className="fs-wrap">
+          <div className="fs-heading">
+            <div>
+              <span className="fs-eyebrow">Explore More</span>
+              <h2>Other repairs</h2>
+            </div>
           </div>
+          <ServiceCards excludeSlug={a.slug} />
         </div>
-        <ServiceCards excludeSlug={a.slug} />
       </section>
     </>
   );
@@ -468,19 +608,21 @@ export function RepairPage({ appliance: a }: { appliance: Appliance }) {
 
 export function ServicesPage() {
   return (
-    <section className="fs-section fs-wrap">
-      <div className="fs-heading">
-        <div>
-          <span className="fs-eyebrow">{business.area}</span>
-          <h1>Home appliance repairs</h1>
-          <p>Select an appliance below to see common faults or book a doorstep visit.</p>
+    <section className="fs-section fs-bg-white">
+      <div className="fs-wrap">
+        <div className="fs-heading">
+          <div>
+            <span className="fs-eyebrow">{business.area}</span>
+            <h1>Home appliance repairs</h1>
+            <p>Select an appliance below to see common faults or book a doorstep visit.</p>
+          </div>
         </div>
-      </div>
-      <ServiceCards showHelpTile />
-      <div className="fs-help">
-        <h2>Prefer to speak directly?</h2>
-        <p>Call or message us with your appliance model and PIN code.</p>
-        <ContactActions />
+        <ServiceCards showHelpTile />
+        <div className="fs-help">
+          <h2>Prefer to speak directly?</h2>
+          <p>Call or message us with your appliance model and PIN code.</p>
+          <ContactActions />
+        </div>
       </div>
     </section>
   );
@@ -490,8 +632,8 @@ export function EnquiryPage({ kind }: { kind: 'rentals' | 'refurbished' | 'conta
   const rental = kind === 'rentals';
   const contact = kind === 'contact';
   return (
-    <section className="fs-section fs-wrap">
-      <div className="fs-bookgrid">
+    <section className="fs-section fs-bg-white">
+      <div className="fs-wrap fs-bookgrid">
         <div>
           <span className="fs-eyebrow">{business.area}</span>
           <h1>

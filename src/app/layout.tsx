@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Urbanist, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Header, Footer } from '@/components/public-site/SafeSite';
 import { business } from '@/components/public-site/site-data';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const urbanist = Urbanist({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['500', '600', '700', '800', '900'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const geist = Geist({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const plexMono = IBM_Plex_Mono({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['500', '600', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -47,7 +54,7 @@ const schema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${urbanist.variable} ${geist.variable} ${geistMono.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -56,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <a className="fs-skip" href="#main">
-          Skip to content
+          Skip to main content
         </a>
         <Header />
         <main id="main">{children}</main>

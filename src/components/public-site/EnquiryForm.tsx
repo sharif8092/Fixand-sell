@@ -12,10 +12,14 @@ import {
   whatsappHref,
 } from './site-data';
 
+const TIME_SLOTS = ['Today', 'Tomorrow', 'Flexible'] as const;
+
 export function EnquiryForm({ initial = 'AC repair' }: { initial?: string }) {
   const [service, setService] = useState(initial);
   const [pin, setPin] = useState('');
+  const [slot, setSlot] = useState<(typeof TIME_SLOTS)[number]>('Today');
   const [issue, setIssue] = useState('');
+  const [pinError, setPinError] = useState('');
 
   if (!contactReady) {
     return (
@@ -41,21 +45,26 @@ export function EnquiryForm({ initial = 'AC repair' }: { initial?: string }) {
     );
   }
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{6}$/.test(pin)) {
+      setPinError('Please enter a valid 6-digit PIN code.');
+      return;
+    }
+    setPinError('');
+    const msg = [
+      `Hello FixandSell, I need help with ${service}.`,
+      `PIN code: ${pin}`,
+      `Preferred day: ${slot}`,
+      issue.trim() && `Issue: ${issue.trim()}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    window.location.href = whatsappHref(msg);
+  };
+
   return (
-    <form
-      className="fs-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const msg = [
-          `Hello FixandSell, I need help with ${service}.`,
-          `PIN code: ${pin}`,
-          issue.trim() && `Issue: ${issue.trim()}`,
-        ]
-          .filter(Boolean)
-          .join('\n');
-        window.location.href = whatsappHref(msg);
-      }}
-    >
+    <form className="fs-form" onSubmit={handleSubmit} noValidate>
       <div className="fs-form-head">
         <h3>Quick service enquiry</h3>
         <p>Send your details on WhatsApp and we’ll reply with slot availability.</p>
@@ -80,17 +89,45 @@ export function EnquiryForm({ initial = 'AC repair' }: { initial?: string }) {
         <input
           required
           inputMode="numeric"
-          pattern="[0-9]{6}"
           maxLength={6}
           value={pin}
-          onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+          aria-invalid={Boolean(pinError)}
+          onChange={(e) => {
+            const val = e.target.value.replace(/\D/g, '');
+            setPin(val);
+            if (pinError && /^\d{6}$/.test(val)) setPinError('');
+          }}
           placeholder="110044"
           autoComplete="postal-code"
         />
+        {pinError && <span className="fs-field-err">{pinError}</span>}
       </label>
 
+      <div className="fs-slot-group">
+        <span className="fs-slot-label">Preferred day</span>
+        <div className="fs-slots" role="radiogroup" aria-label="Preferred day">
+          {TIME_SLOTS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="radio"
+              aria-checked={slot === t}
+              className={`fs-slot-btn ${slot === t ? 'is-active' : ''}`}
+              onClick={() => setSlot(t)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <label>
-        Brief note about the issue <span className="fs-muted">(optional)</span>
+        <span className="fs-label-row">
+          <span>
+            Brief note <span className="fs-muted">(optional)</span>
+          </span>
+          <span className="fs-char fs-mono">{issue.length}/400</span>
+        </span>
         <textarea
           value={issue}
           onChange={(e) => setIssue(e.target.value)}
@@ -103,10 +140,16 @@ export function EnquiryForm({ initial = 'AC repair' }: { initial?: string }) {
       <button className="fs-btn fs-btn-accent" type="submit">
         <MessageCircle size={18} /> Send Enquiry on WhatsApp
       </button>
-      <small>
-        Opens a pre-filled WhatsApp chat with {business.name}. Your visit is confirmed only once we
-        reply with a time slot and inspection charge.
-      </small>
+
+      <div className="fs-form-foot">
+        <small>
+          Opens a pre-filled WhatsApp chat. Booking is confirmed only after we reply with a slot and
+          inspection charge.
+        </small>
+        <a href={phoneHref} className="fs-call-alt">
+          Prefer calling? <span className="fs-mono">{displayPhone}</span>
+        </a>
+      </div>
     </form>
   );
 }
