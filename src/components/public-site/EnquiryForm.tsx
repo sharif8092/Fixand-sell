@@ -33,7 +33,7 @@ export function EnquiryForm({ initial = 'AC repair' }: { initial?: string }) {
           Share your appliance issue, PIN code and a convenient time. We’ll confirm availability and
           charges on the call.
         </p>
-        <a className="fs-btn" href={phoneHref}>
+        <a className="fs-btn fs-btn-accent" href={phoneHref}>
           <Phone size={17} /> Call {displayPhone}
         </a>
         <small>{business.hours}</small>
@@ -100,8 +100,8 @@ export function EnquiryForm({ initial = 'AC repair' }: { initial?: string }) {
         />
       </label>
 
-      <button className="fs-btn" type="submit">
-        <MessageCircle size={18} /> Send enquiry on WhatsApp
+      <button className="fs-btn fs-btn-accent" type="submit">
+        <MessageCircle size={18} /> Send Enquiry on WhatsApp
       </button>
       <small>
         Opens a pre-filled WhatsApp chat with {business.name}. Your visit is confirmed only once we

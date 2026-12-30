@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, IBM_Plex_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { Header, Footer } from '@/components/public-site/SafeSite';
 import { business } from '@/components/public-site/site-data';
 
-const figtree = Figtree({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-figtree',
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -19,7 +19,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#FAF8F4',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };
@@ -47,7 +47,7 @@ const schema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${plusJakarta.variable} ${plexMono.variable}`}>
       <body>
         <script
           type="application/ld+json"
